@@ -1,4 +1,4 @@
-const { v4: uuidv4 } = require('crypto');
+const crypto = require('crypto');
 const { callApi } = require('./api');
 const {
   getSessionTranscript, saveSessionSummary, getMilestones,
@@ -12,7 +12,7 @@ let lastMessageTime = Date.now();
 const IDLE_TIMEOUT = 30 * 60 * 1000; // 30 minutes
 
 function generateSessionId() {
-  const bytes = require('crypto').randomBytes(16);
+  const bytes = crypto.randomBytes(16);
   return bytes.toString('hex');
 }
 
