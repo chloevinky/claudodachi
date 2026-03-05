@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claudodachi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Title bar -->
+  <div id="titlebar">
+    <span class="title">Claudodachi</span>
+    <div class="title-buttons">
+      <button id="btn-minimize" class="title-btn">─</button>
+      <button id="btn-close" class="title-btn">×</button>
+    </div>
+  </div>
+
+  <!-- First run overlay -->
+  <div id="first-run-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>Welcome to Claudodachi!</h2>
+      <p>Your new virtual pet lives on your desktop and is powered by Claude AI.</p>
+      <h3>Privacy Notice</h3>
+      <p>Claudodachi can optionally observe your screen to make conversation more natural. If enabled:</p>
+      <ul>
+        <li>Screenshots are sent to the Anthropic API for processing</li>
+        <li>No images are stored locally — only the pet's text observation</li>
+        <li>You can disable this at any time in Settings</li>
+        <li>You can blacklist specific windows</li>
+      </ul>
+      <div class="form-group">
+        <label>API Key (required):</label>
+        <input type="password" id="first-run-api-key" placeholder="sk-ant-...">
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="first-run-screen-capture">
+          Enable screen awareness
+        </label>
+      </div>
+      <button id="first-run-start" class="primary-btn">Start!</button>
+    </div>
+  </div>
+
+  <!-- Settings overlay -->
+  <div id="settings-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>Settings</h2>
+      <div class="form-group">
+        <label>API Key:</label>
+        <input type="password" id="settings-api-key" placeholder="sk-ant-...">
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="settings-always-on-top">
+          Always on top
+        </label>
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="settings-screen-capture">
+          Enable screen awareness
+        </label>
+      </div>
+      <div class="form-group">
+        <label>Screen capture interval (minutes):</label>
+        <input type="number" id="settings-screen-interval" min="1" max="60" value="5">
+      </div>
+      <div class="form-group">
+        <label>Blacklisted windows (comma-separated):</label>
+        <input type="text" id="settings-blacklist" placeholder="e.g. Password Manager, Banking">
+      </div>
+      <div class="button-row">
+        <button id="settings-save" class="primary-btn">Save</button>
+        <button id="settings-cancel" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Creations overlay -->
+  <div id="creations-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>Pet's Creations</h2>
+      <div id="creations-list"></div>
+      <button id="creations-close" class="secondary-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div id="app">
+    <!-- Pet area -->
+    <div id="pet-area">
+      <canvas id="pet-canvas" width="300" height="180"></canvas>
+      <div id="creation-icons"></div>
+    </div>
+
+    <!-- Stat bars -->
+    <div id="stat-bars">
+      <div class="stat">
+        <span class="stat-label">Hunger</span>
+        <div class="stat-bar"><div id="hunger-bar" class="stat-fill hunger"></div></div>
+        <span id="hunger-val" class="stat-val">80</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Happy</span>
+        <div class="stat-bar"><div id="happiness-bar" class="stat-fill happiness"></div></div>
+        <span id="happiness-val" class="stat-val">80</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Energy</span>
+        <div class="stat-bar"><div id="energy-bar" class="stat-fill energy"></div></div>
+        <span id="energy-val" class="stat-val">80</span>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div id="actions">
+      <button id="btn-feed" class="action-btn" title="Feed">🍎</button>
+      <button id="btn-play" class="action-btn" title="Play">⚾</button>
+      <button id="btn-sleep" class="action-btn" title="Sleep">💤</button>
+      <button id="btn-creations" class="action-btn" title="Creations">🎨</button>
+      <button id="btn-settings" class="action-btn" title="Settings">⚙</button>
+    </div>
+
+    <!-- Chat area -->
+    <div id="chat-area">
+      <div id="chat-messages"></div>
+      <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Say something..." autocomplete="off">
+        <button id="chat-send" class="send-btn">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="pet-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

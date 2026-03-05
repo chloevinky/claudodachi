@@ -1,0 +1,26 @@
+{
+  "name": "claudodachi",
+  "version": "1.0.0",
+  "description": "A Tamagotchi-like desktop pet powered by Claude AI",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "better-sqlite3": "^11.7.0",
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.claudodachi.app",
+    "productName": "Claudodachi",
+    "files": [
+      "src/**/*"
+    ]
+  }
+}
